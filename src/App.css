@@ -1,0 +1,89 @@
+/* ==========================================================================
+   ANIKET'S PORTFOLIO - ANIMATED AURORA BACKGROUND STYLES
+   ========================================================================== */
+
+/* 1. Apply this class to the main wrapper div in your Hero component */
+.animated-aurora-bg {
+  background: linear-gradient(-45deg, #060b13, #110d29, #0a1c30, #170d2e);
+  background-size: 300% 300%;
+  animation: auroraMove 18s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 2. Keyframes for the fluid smooth background movement */
+@keyframes auroraMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 3. Ambient neon glowing blob behind the text content (Left side) */
+.animated-aurora-bg::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: rgba(111, 66, 193, 0.12); /* Subtle Purple glow */
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+  top: 10%;
+  left: 5%;
+  animation: pulseBlobLeft 10s infinite alternate;
+}
+
+/* 4. Ambient neon glowing blob behind your profile photo (Right side) */
+.animated-aurora-bg::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.08); /* Subtle Teal/Blue glow */
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+  bottom: 10%;
+  right: 5%;
+  animation: pulseBlobRight 12s infinite alternate;
+}
+
+/* ==========================================================================
+   KEYFRAMES FOR GLOWING BLOBS
+   ========================================================================== */
+
+@keyframes pulseBlobLeft {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    background: rgba(111, 66, 193, 0.12);
+  }
+  50% {
+    transform: translate(30px, -50px) scale(1.15);
+    background: rgba(255, 107, 53, 0.08); /* Morphing into orange hint */
+  }
+  100% {
+    transform: translate(-20px, 20px) scale(0.95);
+    background: rgba(111, 66, 193, 0.15);
+  }
+}
+
+@keyframes pulseBlobRight {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-40px, 40px) scale(1.2);
+    background: rgba(111, 66, 193, 0.06); /* Intersecting colors */
+  }
+  100% {
+    transform: translate(20px, -30px) scale(0.9);
+  }
+}
